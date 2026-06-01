@@ -1,0 +1,77 @@
+
+USE CarRentalDB;
+
+CREATE TABLE Feedback (
+    
+    No INT IDENTITY(1,1) PRIMARY KEY,
+    Feedback NVARCHAR(100) NOT NULL
+  	
+);
+
+
+USE CarRentalDB;
+
+CREATE TABLE Drivers (
+    
+    UserID INT IDENTITY(1,1) PRIMARY KEY,
+    FullName NVARCHAR(100) NOT NULL,
+    Age INT NOT NULL,
+    Phone NVARCHAR(15) NOT NULL,
+    Username NVARCHAR(50) NOT NULL UNIQUE,
+    Password NVARCHAR(50) NOT NULL,
+    Address NVARCHAR(100) NOT NULL UNIQUE,
+	DrivingLicence NVARCHAR(100) NOT NULL UNIQUE,
+	Status NVARCHAR(100) NOT NULL,
+	AssignedCar INT
+   
+	
+);
+
+
+USE CarRentalDB;
+SELECT * FROM Drivers;
+
+
+DROP COLUMN Status;
+
+USE CarRentalDB;
+CREATE TABLE Cars (
+    Id INT IDENTITY(1,1) NOT NULL,
+    Reg INT  PRIMARY KEY,
+    Brand NVARCHAR(100) NOT NULL,
+    Model NVARCHAR(100) NOT NULL,
+    Price DECIMAL(10, 2) NOT NULL,
+    Status NVARCHAR(100) NOT NULL,
+);
+
+
+ALTER COLUMN Reg INT NOT NULL UNIQUE;
+
+CREATE TABLE Bookings (
+    Reg INT ,
+    CustomerName NVARCHAR(100) NOT NULL,
+    Address NVARCHAR(100) NOT NULL UNIQUE,
+    Phone NVARCHAR(15) NOT NULL UNIQUE,
+	FromDate DATE,
+    ToDate DATE,
+);
+
+
+
+CREATE TABLE Users (
+    UserID INT IDENTITY(1,1) PRIMARY KEY,
+    FullName NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(100) NOT NULL UNIQUE,
+    Phone NVARCHAR(15) NOT NULL,
+    Username NVARCHAR(50) NOT NULL UNIQUE,
+    Password NVARCHAR(50) NOT NULL
+);
+
+USE CarRentalDB;
+DROP TABLE Drivers;
+
+
+
+
+USE CarRentalDB;
+SELECT table_name FROM INFORMATION_SCHEMA.TABLES WHERE table_type = 'BASE TABLE'
